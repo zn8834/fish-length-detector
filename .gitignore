@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Databases & Data
+*.db
+*.sqlite3
+backend/uploads/
+dataset.csv
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Project garbage / Local test assets
+*.jpg
+*.png
+*.pt
+*.pth
+*.onnx
+
+# Big datasets & Local garbage
+dataset/
+project_garbage/
+Sample/
+scratch/
+*.zip

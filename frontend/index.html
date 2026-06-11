@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐟 수산물 정밀 계측 시스템 - 대시보드</title>
+    <!-- 구글 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- 아이콘 로드 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 배경 글로우 데코레이션 -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- 1. 헤더 영역 -->
+        <header class="app-header glass-panel">
+            <div class="logo-area">
+                <i class="fa-solid fa-fish-fins neon-fish-icon"></i>
+                <div class="title-meta">
+                    <h1>수산물 <span class="neon-text">정밀 계측 시스템</span></h1>
+                    <p class="subtitle">기준물 없는 현장 맞춤형 자동 계측 서비스</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator active"></span>
+                <span class="status-text">인공지능 이중 모드 연산 엔진 온라인</span>
+            </div>
+        </header>
+
+        <!-- 2. 메인 워크스페이스 그리드 -->
+        <main class="main-workspace">
+            <!-- 좌측: 업로드 및 실시간 드래깅 반응형 캔버스 -->
+            <section class="left-section glass-panel">
+                <!-- 이미지 불러오기 상단 신설 세션 -->
+                <div class="upload-session">
+                    <span class="upload-title"><i class="fa-solid fa-folder-open"></i> 이미지 불러오기</span>
+                    <!-- ⚙️ 듀얼 모드 선택 탭 신설 -->
+                    <div class="mode-selector-container">
+                        <button type="button" class="btn-mode active" id="btn-mode-fish" data-mode="fish">
+                            <i class="fa-solid fa-fish"></i> 어류 자동 계측 모드
+                        </button>
+                        <button type="button" class="btn-mode" id="btn-mode-card" data-mode="card_calibration">
+                            <i class="fa-solid fa-ruler-combined"></i> 명함 기준 사물 교정 모드
+                        </button>
+                    </div>
+                    <!-- ⚙️ 점 잠금 모드 사물 탭 신설 -->
+                    <div class="object-tab-container" id="object-tab-container" style="display: none; margin-top: 12px; gap: 8px;">
+                        <button type="button" class="btn-object-tab active" id="btn-tab-card" data-obj="card">
+                            <i class="fa-solid fa-ruler"></i> 명함 (기준물)
+                        </button>
+                        <button type="button" class="btn-object-tab" id="btn-tab-keyboard" data-obj="keyboard">
+                            <i class="fa-solid fa-cube"></i> 사물 1
+                        </button>
+                    </div>
+                    <!-- ⚙️ 기준물 선택 드롭다운 신설 -->
+                    <div class="ruler-selector-container" id="ruler-selector-container" style="display: none;">
+                        <span class="ruler-label"><i class="fa-solid fa-ruler"></i> 기준물(Ruler) 선택:</span>
+                        <select id="select-ruler-type" class="glass-select">
+                            <option value="Business_Card" selected>표준 명함 (9.0 x 5.0 cm)</option>
+                            <option value="A4_Paper">A4 용지 (29.7 x 21.0 cm)</option>
+                        </select>
+                    </div>
+                    <div class="upload-controls">
+                        <input type="text" id="file-name-display" class="file-name-input" placeholder="선택된 파일 없음" readonly>
+                        <button type="button" class="btn-primary" id="btn-load-image">
+                            <i class="fa-solid fa-file-image"></i> 첨부 이미지 로드
+                        </button>
+                        <button type="button" class="btn-secondary" id="btn-change-file">
+                            <i class="fa-solid fa-rotate"></i> 업로드 파일 변경
+                        </button>
+                        <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <h2><i class="fa-solid fa-vector-square"></i> Canvas-A: 엣지 정밀 모드</h2>
+                        <span class="badge neon-cyan-badge">Edge Precision</span>
+                    </div>
+                    <button type="button" class="btn-edge-toggle active" id="btn-edge-toggle">
+                        <i class="fa-solid fa-pencil"></i> 엣지 스케치 모드 On
+                    </button>
+                </div>
+                
+                <div class="canvas-viewport" id="drop-zone">
+                    <!-- 기본 드래그앤드롭 가이드 -->
+                    <div class="upload-placeholder" id="upload-placeholder">
+                        <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                        <h3>이미지를 드래그하여 놓거나 상단 첨부 버튼을 클릭하세요</h3>
+                        <p>지원 파일 포맷: JPG, JPEG, PNG</p>
+                        <p class="sample-info-text">
+                            <i class="fa-solid fa-info-circle"></i> <span class="text-content">샘플 폴더 안의 이미지를 업로드하시면 인공지능 탐지 좌표가 실시간으로 매핑됩니다.</span>
+                        </p>
+                    </div>
+                    
+                    <!-- 이미지 캔버스 컨테이너 -->
+                    <div class="canvas-container" id="canvas-container" style="display: none;">
+                        <canvas id="fish-canvas"></canvas>
+                        <!-- 드래그 도움말 오버레이 -->
+                        <div class="drag-instruction-overlay">
+                            <p id="drag-instruction-text"><i class="fa-solid fa-hand-pointer"></i> 4대 핵심 포인트(입끝, 등끝, 배끝, 꼬리끝)를 드래그하면 실제 치수가 즉시 재산출됩니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 로딩 스피너 -->
+                    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>인공지능 포즈 분석 및 스마트 원근 보정 연산 중...</p>
+                    </div>
+                </div>
+
+                <!-- 🔮 전처리 분석기 (Preprocessing Analysis) 영역 (Canvas-B) -->
+                <div class="preprocessing-panel glass-panel" id="preprocessing-panel" style="display: none; margin-top: 20px; border-radius: 12px; padding: 16px; border: 1.5px solid var(--panel-border); background: #f8fafc;">
+                    <div class="panel-header" style="margin-bottom: 12px; border-bottom: 1px dashed var(--panel-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <h2><i class="fa-solid fa-wand-magic-sparkles"></i> 전처리 분석기 (Preprocessing Analysis)</h2>
+                            <span class="badge neon-purple-badge">이진화 누끼 엔진</span>
+                        </div>
+                        <button type="button" class="btn-silhouette-toggle" id="btn-silhouette-toggle">
+                            <i class="fa-solid fa-eye"></i> 실루엣 모드 (Silhouette Mode) Off
+                        </button>
+                    </div>
+                    <div class="canvas-viewport" id="canvas-b-viewport" style="min-height: unset; background: transparent; border: none; padding: 0;">
+                        <div class="canvas-container" id="binarized-canvas-container" style="width: 100%; height: 100%;">
+                            <canvas id="binarized-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 우측: 분석 리포트 및 메타데이터 진단 패널 -->
+            <section class="right-section">
+                <!-- 리포트 스태츠 패널 -->
+                <div class="glass-panel stat-report-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-square-poll-vertical"></i> 실시간 계측 판독 결과 보고서</h2>
+                    </div>
+                    <div class="results-grid">
+                        <div class="result-card neon-glow-border">
+                            <span class="card-label" id="lbl-length">개체 체장(길이)</span>
+                            <span class="card-value neon-yellow" id="res-length">- <span class="unit">cm</span></span>
+                            <div class="gd-compare" id="res-gd-compare" style="visibility: hidden;">
+                                정답(GT): <span id="res-gd-val">-</span>cm
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <span class="card-label">개체 체고(높이)</span>
+                            <span class="card-value neon-emerald" id="res-height">- <span class="unit">cm</span></span>
+                        </div>
+                    </div>
+
+                    <div class="stage-info-row">
+                        <div class="info-badge-group">
+                            <span class="stage-badge" id="res-stage" style="display: none;">-</span>
+                            <span class="confidence-badge" id="res-conf">계측 신뢰도: -%</span>
+                        </div>
+                    </div>
+                    <!-- ⚠️ 명함 인식 실패 시 재촬영 안내 배너 신설 -->
+                    <div id="retake-guide-banner" class="glass-panel warning-banner" style="display: none; margin-top: 14px; background: rgba(239, 68, 68, 0.08); border: 1.5px solid rgba(239, 68, 68, 0.2); padding: 12px; border-radius: 8px; flex-direction: column; gap: 6px;">
+                        <span style="font-size: 13px; font-weight: 800; color: #ef4444; display: flex; align-items: center; gap: 6px; border: none; margin: 0; padding: 0;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> 기준물(명함/체커보드) 자동 검출 실패
+                        </span>
+                        <p style="font-size: 11px; color: var(--text-secondary); line-height: 1.4; margin: 0;">
+                            사진 속에서 기준 사물(명함 등)을 선명하게 감지하지 못해 수조 기본 픽셀 스케일로 폴백 계측하였습니다. 정확한 자동 교정을 위해 <strong>명함과 물고기가 겹치지 않고 그림자 없이 잘 보이도록 다시 촬영</strong>해주십시오.
+                        </p>
+                    </div>
+
+                    <!-- ⚙️ 실시간 실물 크기 수동 캘리브레이션 입력 폼 복원 -->
+                    <div class="manual-calibration-box" style="margin-top: 14px; padding: 12px; background: rgba(217, 119, 6, 0.04); border: 1.5px solid var(--panel-border); border-radius: 8px; display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-size: 12px; font-weight: 800; color: var(--neon-yellow); display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-calculator"></i> 수동 2D 깊이 축척 교정
+                        </span>
+                        <p style="font-size: 11px; color: var(--text-secondary); line-height: 1.3; margin: 0;">
+                            야외 자연 촬영물 등 기준 마커가 없는 경우, 어종의 실제 체장(길이, cm)을 입력하여 실시간 비율 스케일을 자율 역산할 수 있습니다.
+                        </p>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <input type="number" id="input-actual-length" placeholder="실제 길이 입력 (cm)" style="flex-grow: 1; height: 34px; padding: 0 10px; border-radius: 6px; border: 1.5px solid var(--panel-border); font-size: 12px; outline: none; background: #fff;">
+                            <button type="button" id="btn-manual-calibrate" class="btn-secondary" style="height: 34px; font-size: 12px; font-weight: 800; padding: 0 12px; background: var(--neon-yellow); color: #fff; border: none; box-shadow: 0 2px 6px var(--neon-yellow-glow); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                                적용
+                            </button>
+                        </div>
+                    <!-- 📝 사용자 작성 계측 메모 입력 창 -->
+                    <div class="notes-box" id="notes-container">
+                        <span>
+                            <i class="fa-solid fa-pen-to-square"></i> 계측 메모 (Notes)
+                        </span>
+                        <textarea id="input-notes" placeholder="어종명, 채집 장소, 특이사항 입력..."></textarea>
+                    </div>
+
+                    <button type="button" class="btn-primary" id="btn-save-db" style="width: 100%; margin-top: 14px; font-weight: 800; display: none; justify-content: center; align-items: center;">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> 최종 계측 기록 DB 저장
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 3. 하단 누적 계측 로그 이력 테이블 (와이드 레이아웃으로 변경) -->
+        <footer class="app-dashboard glass-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-list-ul"></i> 실시간 누적 계측 로그 이력</h2>
+                <button class="btn-refresh" id="btn-refresh-logs"><i class="fa-solid fa-rotate"></i> 이력 새로고침</button>
+            </div>
+            <div class="table-wrapper">
+                <table class="logs-table">
+                    <thead>
+                        <tr>
+                            <th>측정 일시</th>
+                            <th>파일명</th>
+                            <th></th>
+                            <th>체장</th>
+                            <th>체고</th>
+                            <th>신뢰도</th>
+                            <th>메모</th>
+                            <th>작업</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-tbody">
+                        <tr>
+                            <td colspan="8" class="empty-row">측정 데이터가 존재하지 않습니다.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 실시간 온더플라이 보정 스크립트 장착 -->
+    <script src="app.js?v=2.0.1"></script>
+</body>
+</html>
