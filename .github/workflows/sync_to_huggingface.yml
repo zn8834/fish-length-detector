@@ -1,0 +1,45 @@
+name: Sync to Hugging Face Spaces
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Inject Hugging Face Space Metadata into README
+        run: |
+          # 임시 파일에 허깅페이스 필수 YAML 메타데이터 생성
+          echo "---" > temp_readme.md
+          echo "title: Fish Length Detector API" >> temp_readme.md
+          echo "emoji: 🐟" >> temp_readme.md
+          echo "colorFrom: blue" >> temp_readme.md
+          echo "colorTo: green" >> temp_readme.md
+          echo "sdk: docker" >> temp_readme.md
+          echo "pinned: false" >> temp_readme.md
+          echo "---" >> temp_readme.md
+          echo "" >> temp_readme.md
+          
+          # 원본 README.md 내용을 임시 파일 뒤에 병합
+          cat README.md >> temp_readme.md
+          
+          # 덮어쓰기 (깃허브 저장소 자체 원본은 훼손되지 않으며, 액션 가상환경 내에서만 수행됩니다)
+          mv temp_readme.md README.md
+
+      - name: Push to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git add README.md
+          # 변경사항 커밋 (오류 나거나 변경 없을 시 통과)
+          git commit -m "chore: inject HF space metadata [skip ci]" || true
+          # 허깅페이스 스페이스로 강제 푸시
+          git push -f https://zn8834:$HF_TOKEN@huggingface.co/spaces/zn8834/fish-length-detector-api main
