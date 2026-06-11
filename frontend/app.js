@@ -793,6 +793,72 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // 📱 [모바일 터치 이벤트 연동] 터치스크린 터치 드래깅 완벽 대응
+    fishCanvas.addEventListener("touchstart", (e) => {
+        if (keypoints.length === 0) return;
+        e.preventDefault(); // 스크롤 등 모바일 기본 모션 차단
+
+        const rect = fishCanvas.getBoundingClientRect();
+        const scaleX = fishCanvas.width / rect.width;
+        const scaleY = fishCanvas.height / rect.height;
+
+        const touch = e.touches[0];
+        const mouseX = (touch.clientX - rect.left) * scaleX;
+        const mouseY = (touch.clientY - rect.top) * scaleY;
+
+        let min_dist = 1e9;
+        let matched_idx = null;
+
+        keypoints.forEach((kp, idx) => {
+            const displayX = kp.x * renderedWidth;
+            const displayY = kp.y * renderedHeight;
+            const dist = Math.sqrt((mouseX - displayX)**2 + (mouseY - displayY)**2);
+            // 손가락 터치 면적을 고려하여 허용 범위(dist)를 26px로 확대
+            if (dist < 26 && dist < min_dist) {
+                min_dist = dist;
+                matched_idx = idx;
+            }
+        });
+
+        if (matched_idx !== null) {
+            activeKeypointIndex = matched_idx;
+            drawCanvas();
+        }
+    }, { passive: false });
+
+    window.addEventListener("touchmove", (e) => {
+        if (activeKeypointIndex === null) return;
+        e.preventDefault(); // 스크롤 차단
+
+        const rect = fishCanvas.getBoundingClientRect();
+        const scaleX = fishCanvas.width / rect.width;
+        const scaleY = fishCanvas.height / rect.height;
+
+        const touch = e.touches[0];
+        let mouseX = (touch.clientX - rect.left) * scaleX;
+        let mouseY = (touch.clientY - rect.top) * scaleY;
+
+        mouseX = Math.max(0, Math.min(renderedWidth, mouseX));
+        mouseY = Math.max(0, Math.min(renderedHeight, mouseY));
+
+        keypoints[activeKeypointIndex].x = mouseX / renderedWidth;
+        keypoints[activeKeypointIndex].y = mouseY / renderedHeight;
+
+        drawCanvas();
+        recalculateLengthOnTheFly();
+    }, { passive: false });
+
+    window.addEventListener("touchend", (e) => {
+        if (activeKeypointIndex !== null) {
+            if (edgeMode) {
+                snapToEdge(activeKeypointIndex);
+            }
+            activeKeypointIndex = null;
+            drawCanvas();
+            recalculateLengthOnTheFly();
+        }
+    });
+
     // 메모 변경 이벤트 발생 시 하단 임시 테이블에도 실시간 동기화
     if (inputNotes) {
         inputNotes.addEventListener("input", () => {

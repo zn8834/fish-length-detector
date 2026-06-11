@@ -1024,3 +1024,125 @@ body {
     opacity: 1;
 }
 
+/* 📱 모바일 및 태블릿 대응 미디어 쿼리 (768px 이하) */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+    }
+    
+    .logo-area {
+        gap: 10px;
+    }
+    
+    .neon-fish-icon {
+        font-size: 26px;
+    }
+    
+    .title-meta h1 {
+        font-size: 18px;
+    }
+    
+    .subtitle {
+        font-size: 11px;
+    }
+    
+    .system-status {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+    
+    .upload-session {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .upload-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .file-name-input {
+        width: 100%;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .mode-selector-container {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .canvas-viewport {
+        min-height: 280px;
+    }
+    
+    .upload-placeholder {
+        padding: 20px;
+    }
+    
+    .upload-placeholder .cloud-icon {
+        font-size: 40px;
+    }
+    
+    .upload-placeholder h3 {
+        font-size: 13px;
+    }
+    
+    .upload-placeholder p {
+        font-size: 11px;
+    }
+    
+    .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .btn-edge-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* 결과 카드 폰트 모바일 축소 (수치 깨짐 및 삐져나감 방지) */
+    .result-card {
+        padding: 16px;
+        min-width: 100%;
+    }
+    
+    .card-value {
+        font-size: 36px;
+    }
+    
+    .card-value .unit {
+        font-size: 14px;
+    }
+    
+    .gd-compare {
+        top: 16px;
+        right: 16px;
+        font-size: 10px;
+    }
+    
+    /* 테이블 모바일 가로 스크롤 활성화 */
+    .table-wrapper {
+        overflow-x: auto;
+    }
+    
+    .logs-table {
+        width: 680px; /* 고정 최소 폭을 주어 테이블 가독성 강제 확보 */
+    }
+}
+
