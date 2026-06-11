@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 2. 전역 상태 및 동적 비례식 축척 계산 함수 정의
     // Vercel 배포용 백엔드 API 주소 동적 분기 (배포된 백엔드 URL로 추후 교체 가능)
-    const BACKEND_URL = "https://fish-length-detector-api.onrender.com"; 
+    const BACKEND_URL = "https://zn8834-fish-length-detector-api.hf.space"; 
     const API_BASE_URL = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
         ? "" // 로컬 환경은 로컬 백엔드로 상대 경로 연동
         : BACKEND_URL;
